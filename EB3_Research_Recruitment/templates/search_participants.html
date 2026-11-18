@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Eligible Participants</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <h1>Research Recruitment Portal</h1>
+        <span class="badge">Role: Verified Researcher</span>
+    </header>
+
+    <main class="container">
+        <h2>Find Eligible Participants</h2>
+        <p class="subtitle">Filter anonymised participant profiles by demographic and eligibility tags.</p>
+
+        
+        <form method="GET" action="/search" class="filter-bar">
+            <div class="form-group">
+                <label for="keyword">Eligibility Tag / Keyword</label>
+                <input type="text" id="keyword" name="keyword" placeholder="e.g. non-smoker, over-60" value="{{ filters.keyword }}">
+            </div>
+
+            <div class="form-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" name="location" placeholder="e.g. Newcastle" value="{{ filters.location }}">
+            </div>
+
+            <div class="form-group age-group">
+                <label for="min_age">Min Age</label>
+                <input type="number" id="min_age" name="min_age" min="18" max="120" placeholder="18" value="{{ filters.min_age }}">
+            </div>
+
+            <div class="form-group age-group">
+                <label for="max_age">Max Age</label>
+                <input type="number" id="max_age" name="max_age" min="18" max="120" placeholder="99" value="{{ filters.max_age }}">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Filter Results</button>
+                <a href="/search" class="btn-secondary">Reset</a>
+            </div>
+        </form>
+
+        <!-- Filtered Results Table -->
+        <div class="results-header">
+            <h3>Matching Participants ({{ participants|length }})</h3>
+        </div>
+
+        {% if participants %}
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>Participant ID</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Location</th>
+                    <th>Eligibility Tags</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in participants %}
+                <tr>
+                    <td><strong>#P-{{ p.user_id }}</strong></td>
+                    <td>{{ p.age }}</td>
+                    <td>{{ p.gender }}</td>
+                    <td>{{ p.location }}</td>
+                    <td>{{ p.eligibility_tags }}</td>
+                    <td>
+                        <form method="POST" action="#">
+                            <button type="button" class="btn-invite">Invite to Study</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <p>No searchable participants matched your filter criteria. Try broadening your age range or clearing keywords.</p>
+        </div>
+        {% endif %}
+    </main>
+</body>
+</html>
