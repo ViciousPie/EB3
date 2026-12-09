@@ -3,13 +3,21 @@ import random
 app = Flask(__name__)
 
 Records = [
-    {"age": "55-64", "Gender": "Female", "Ethnicity": "White", "Location":"Tyneside"}
+    {"age": "55-64", "Gender": "Female", "Ethnicity": "White", "Location":"Tyneside"},
+    {"age": "55-64", "Gender": "Female", "Ethnicity": "White", "Location":"Tyneside"},
+    {"age": "55-64", "Gender": "Female", "Ethnicity": "White", "Location":"Tyneside"},
+    {"age": "55-64", "Gender": "Female", "Ethnicity": "White", "Location":"Tyneside"},
+    {"age": "55-64", "Gender": "Female", "Ethnicity": "White", "Location":"Tyneside"},
+    {"age": "55-64", "Gender": "Male", "Ethnicity": "White", "Location":"Tyneside"},
+    {"age": "55-64", "Gender": "Male", "Ethnicity": "White", "Location": "Tyneside"},
+    {"age": "55-64", "Gender": "Male", "Ethnicity": "White", "Location": "Tyneside"},
 ]
-for i in range(30):
-    Records.append({"age":random.choice(["50-54","55-64","65-74","75+"]),
-                    "Gender":random.choice(["Male","Female","Non-binary","Prefer not to say"]),
-                    "Ethnicity": random.choice(["White","Asian","Black","Mixed","Other"]),
-                    "Location":random.choice(["Newcastle","Gateshead","Tyneside","Sunderland"])})
+# for i in range(30):
+#     Records.append({"age":random.choice(["50-54","55-64","65-74","75+"]),
+#                     "Gender":random.choice(["Male","Female","Non-binary","Prefer not to say"]),
+#                     "Ethnicity": random.choice(["White","Asian","Black","Mixed","Other"]),
+#                     "Location":random.choice(["Newcastle","Gateshead","Tyneside","Sunderland"])})
+
 def GenerateBreakdown(Records):
     AgeBracket=[]
     Gender=[]
